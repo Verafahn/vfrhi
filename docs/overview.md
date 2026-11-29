@@ -35,7 +35,7 @@ around data.
 | `src/backend/dx3d/` | Hand-written Win32, DXGI, D3D11, and D3D12 bindings, plus the SPIR-V to HLSL translator. |
 | `src/backend/dx3d11/`, `src/backend/dx3d12/` | The two Direct3D backends, which share the bindings and translator above. |
 | `src/tests.zig` | Integration tests. Most run against the test backend; translator tests run without any graphics device. |
-| `examples/` | Five independent Zig projects with a shared framework. They demonstrate the same rendering code on every backend. |
+| `examples/` | Seven independent Zig projects with a shared framework. They demonstrate the same rendering code on every backend. |
 
 Only `Device` and `Queue` are virtual interfaces. A `Buffer`, a
 `Texture`, or a `GraphicsPipeline` is a value containing a `Device` and

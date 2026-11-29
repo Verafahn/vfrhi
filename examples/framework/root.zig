@@ -471,6 +471,29 @@ pub const App = struct {
         frame: Frame,
         clear: ClearColor,
     ) !void {
+        try self.beginPassWithDepth(frame, clear, null);
+    }
+
+    /// Starts a render pass with an optional depth attachment.
+    ///
+    /// # Args
+    /// - `frame`: the frame returned by `acquire`.
+    /// - `clear`: the background clear color.
+    /// - `depth`: depth view cleared to `1.0`, or null for no depth.
+    ///
+    /// # Error
+    /// - Errors reported by `CommandBuffer.barrier` and
+    ///   `CommandBuffer.beginRendering`.
+    ///
+    /// # Note
+    /// The caller must transition `depth` to `depth_attachment` before
+    /// the first pass that uses it.
+    pub fn beginPassWithDepth(
+        self: *App,
+        frame: Frame,
+        clear: ClearColor,
+        depth: ?rhi.Resource,
+    ) !void {
         try self.command_buffer.barrier(.{
             .resource = frame.image,
             .src_stage = .top_of_pipe,
@@ -495,6 +518,12 @@ pub const App = struct {
                     .a = clear.a,
                 },
             }},
+            .depth_attachment = if (depth) |view| .{
+                .view = view,
+                .load = .clear,
+                .store = .store,
+                .clear_depth = 1.0,
+            } else null,
         });
     }
 

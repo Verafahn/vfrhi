@@ -112,6 +112,8 @@ root with a `run-<name>` step.
 | `quad` | `zig build run-quad` | Element buffer and indexed drawing |
 | `batch` | `zig build run-batch` | Thousands of triangles in one draw call |
 | `texture` | `zig build run-texture` | Texture upload, sampler, and descriptor set |
+| `lighting` | `zig build run-lighting` | Rotating cube, visible point light, and depth buffer |
+| `shader_stages` | `zig build run-shader_stages` | Vertex, fragment, and compute stages working together |
 
 Pass arguments after the run step to choose a backend and stop after a
 finite number of frames, for example

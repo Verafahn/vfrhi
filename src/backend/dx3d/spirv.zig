@@ -996,17 +996,19 @@ const Context = struct {
                 );
             },
             .image => |image| {
-                if (image.sampled == 2) {
-                    return error.Unsupported;
-                }
                 const texture = try self.imageTextureType(pointee);
                 const register = try self.resourceRegister(set, binding);
                 const space = try self.spaceSuffix(set);
+                const register_type: []const u8 = if (image.sampled == 2)
+                    "u"
+                else
+                    "t";
                 try source.line(
-                    "{s} {s} : register(t{d}{s});",
+                    "{s} {s} : register({s}{d}{s});",
                     .{
                         texture,
                         try self.textureName(set, binding),
+                        register_type,
                         register,
                         space,
                     },
@@ -1797,12 +1799,20 @@ const Context = struct {
     ) TranslateError![]const u8 {
         const operands = inst.operands;
         const type_id = operands[0];
-        const a = if (operands.len > 2)
+        // `OpExtInst` carries a set and an instruction literal before
+        // its arguments, and `OpCompositeExtract` and `OpArrayLength`
+        // carry literal indices, so none of them may be resolved as
+        // ids here.
+        const has_operand_a = operands.len > 2 and inst.opcode != 12;
+        const has_operand_b = operands.len > 3 and
+            inst.opcode != 12 and
+            inst.opcode != 81 and
+            inst.opcode != 68;
+        const a = if (has_operand_a)
             try self.valueName(operands[2])
         else
             "";
-        const b = if (operands.len > 3 and
-            inst.opcode != 81 and inst.opcode != 68)
+        const b = if (has_operand_b)
             try self.valueName(operands[3])
         else
             "";
@@ -3283,10 +3293,16 @@ const Context = struct {
             .int => |value| if (value.signed) "int" else "uint",
             else => return error.Unsupported,
         };
+        const storage = image.sampled == 2;
         var base: []const u8 = switch (image.dim) {
-            0 => "Texture1D",
-            1 => if (image.ms) "Texture2DMS" else "Texture2D",
-            2 => "Texture3D",
+            0 => if (storage) "RWTexture1D" else "Texture1D",
+            1 => if (image.ms)
+                "Texture2DMS"
+            else if (storage)
+                "RWTexture2D"
+            else
+                "Texture2D",
+            2 => if (storage) "RWTexture3D" else "Texture3D",
             3 => "TextureCube",
             else => return error.Unsupported,
         };

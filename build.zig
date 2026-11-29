@@ -158,6 +158,8 @@ fn addExampleSteps(b: *Build) void {
         .{ .name = "quad", .description = "Run the quad example." },
         .{ .name = "batch", .description = "Run the batch example." },
         .{ .name = "texture", .description = "Run the texture example." },
+        .{ .name = "lighting", .description = "Run the lighting example." },
+        .{ .name = "shader_stages", .description = "Run the shader stages example." },
     };
 
     for (examples) |example| {

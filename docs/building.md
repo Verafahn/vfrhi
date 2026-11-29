@@ -141,6 +141,8 @@ their run steps exist only when vfrhi is the root project.
 | `examples/quad` | `zig build run-quad` | Element buffer and indexed drawing |
 | `examples/batch` | `zig build run-batch` | Thousands of triangles in one draw call |
 | `examples/texture` | `zig build run-texture` | Texture upload, sampler, and descriptor set |
+| `examples/lighting` | `zig build run-lighting` | Rotating cube, visible point light, and depth buffer |
+| `examples/shader_stages` | `zig build run-shader_stages` | Vertex, fragment, and compute stages working together |
 
 Each run step changes into the example directory and invokes
 `zig build run` there. Arguments after the outer `--` are forwarded to

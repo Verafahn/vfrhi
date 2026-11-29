@@ -146,9 +146,10 @@ Descriptor heaps are fixed size, so descriptor exhaustion returns
 Both backends accept SPIR-V, translate it to **HLSL 5.x**, and compile
 the result at runtime with `d3dcompiler_47.dll`. The translator covers
 vertex, fragment, and compute stages, uniform blocks, push constants,
-combined image samplers, and simple control flow. Atomics, storage buffers, 16-bit and
-64-bit arithmetic, descriptor indexing, ray tracing, mesh shader
-stages, and geometry or tessellation stages are unsupported and return
+combined image samplers, storage image writes from compute shaders,
+and simple control flow. Atomics, storage buffers, 16-bit and 64-bit
+arithmetic, descriptor indexing, ray tracing, mesh shader stages, and
+geometry or tessellation stages are unsupported and return
 `error.Unsupported`. The generated vertex shader flips clip-space Y, so
 the same SPIR-V produces the same image on Direct3D as it does on
 Vulkan, and both backends use a positive viewport height.

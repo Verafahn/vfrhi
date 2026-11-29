@@ -56,6 +56,8 @@ Pass `--frames 0` to keep the window open until it is closed, and
 | `quad` | Element buffer and `drawIndexed` |
 | `batch` | 8192 triangles in one draw call |
 | `texture` | Checkerboard texture, sampler, and descriptor set |
+| `lighting` | Rotating cube, visible point light, and depth buffer |
+| `shader_stages` | Compute-generated texture sampled by vertex and fragment shaders |
 
 ## Shaders
 

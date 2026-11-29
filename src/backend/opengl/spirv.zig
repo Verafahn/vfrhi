@@ -1459,8 +1459,21 @@ const Context = struct {
             },
             99 => {
                 if (operands.len < 3) return error.InvalidSpirv;
-                try source.line("imageStore({s}, {s}, {s});", .{
+                const coordinate_type = self.types[
+                    self.ids[operands[1]].type_id
+                ] orelse return error.InvalidSpirv;
+                const cast = switch (coordinate_type) {
+                    .vector => |value| switch (value.count) {
+                        2 => "ivec2",
+                        3 => "ivec3",
+                        else => return error.Unsupported,
+                    },
+                    .int => "int",
+                    else => return error.Unsupported,
+                };
+                try source.line("imageStore({s}, {s}({s}), {s});", .{
                     try self.valueName(operands[0]),
+                    cast,
                     try self.valueName(operands[1]),
                     try self.valueName(operands[2]),
                 });
@@ -1735,15 +1748,20 @@ const Context = struct {
     ) TranslateError![]const u8 {
         const operands = inst.operands;
         const type_id = operands[0];
-        const a = if (operands.len > 2)
+        // `OpExtInst` carries a set and an instruction literal before
+        // its arguments, and `OpCompositeExtract` and `OpArrayLength`
+        // carry literal indices, so none of them may be resolved as
+        // ids here.
+        const has_operand_a = operands.len > 2 and inst.opcode != 12;
+        const has_operand_b = operands.len > 3 and
+            inst.opcode != 12 and
+            inst.opcode != 81 and
+            inst.opcode != 68;
+        const a = if (has_operand_a)
             try self.valueName(operands[2])
         else
             "";
-        // `OpCompositeExtract` and `OpArrayLength` carry literal
-        // indices after the composite operand, so they must not be
-        // resolved as ids.
-        const b = if (operands.len > 3 and
-            inst.opcode != 81 and inst.opcode != 68)
+        const b = if (has_operand_b)
             try self.valueName(operands[3])
         else
             "";

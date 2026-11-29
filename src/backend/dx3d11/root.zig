@@ -121,6 +121,7 @@ const BoundValue = struct {
         },
         texture: struct {
             srv: ?*win.ID3D11ShaderResourceView,
+            uav: ?*win.ID3D11UnorderedAccessView,
             sampler: ?*win.ID3D11SamplerState,
         },
         sampler: *win.ID3D11SamplerState,
@@ -2282,6 +2283,18 @@ fn bindDescriptorSets(
     if (value.dynamic_offsets.len != 0) {
         return error.Unsupported;
     }
+    if (value.bind_point == .graphics) {
+        // A texture cannot stay bound as a compute UAV while a graphics
+        // set samples it as an SRV.
+        var null_uavs: [8]?*win.ID3D11UnorderedAccessView =
+            @splat(null);
+        self.context.cSSetUnorderedAccessViews(
+            0,
+            null_uavs.len,
+            &null_uavs,
+            null,
+        );
+    }
     for (value.sets, 0..) |set_resource, index| {
         const set_slot = try self.lookup(set_resource, .descriptor_set);
         const layout_slot = try self.lookup(
@@ -2378,6 +2391,7 @@ fn applyDescriptorStage(
 ) Error!void {
     var buffer: ?*win.ID3D11Buffer = null;
     var srv: ?*win.ID3D11ShaderResourceView = null;
+    var uav: ?*win.ID3D11UnorderedAccessView = null;
     var sampler: ?*win.ID3D11SamplerState = null;
     if (value) |present| {
         switch (present.kind) {
@@ -2389,6 +2403,7 @@ fn applyDescriptorStage(
             },
             .texture => |texture| {
                 srv = texture.srv;
+                uav = texture.uav;
                 sampler = texture.sampler;
             },
             .sampler => |sampler_value| sampler = sampler_value,
@@ -2436,7 +2451,17 @@ fn applyDescriptorStage(
                 ),
             }
         },
-        .sampled_texture, .storage_texture, .combined_image_sampler => {
+        .storage_texture => {
+            if (stage != .compute) return error.Unsupported;
+            if (slot >= 8) return error.Unsupported;
+            self.context.cSSetUnorderedAccessViews(
+                slot,
+                1,
+                @ptrCast(&uav),
+                null,
+            );
+        },
+        .sampled_texture, .combined_image_sampler => {
             if (slot >= 128) return error.Unsupported;
             switch (stage) {
                 .vertex => self.context.vSSetShaderResources(
@@ -2726,6 +2751,7 @@ fn writeDescriptorSet(
                 }
                 value.kind = .{ .texture = .{
                     .srv = view_slot.handle.texture_view.srv,
+                    .uav = view_slot.handle.texture_view.uav,
                     .sampler = sampler,
                 } };
             },

@@ -16,7 +16,7 @@ const Device = rhi.Device;
 const Queue = rhi.Queue;
 const Error = rhi.Error;
 const Allocator = std.mem.Allocator;
-const log = std.log.scoped(.vulkan);
+const log = std.log.scoped(.@"vfrhi:vulkan");
 const Vulkan = @This();
 
 /// The API version type used by this backend.

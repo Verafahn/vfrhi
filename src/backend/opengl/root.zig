@@ -22,7 +22,7 @@ const Device = rhi.Device;
 const Queue = rhi.Queue;
 const Error = rhi.Error;
 const Allocator = std.mem.Allocator;
-const log = std.log.scoped(.opengl);
+const log = std.log.scoped(.@"vfrhi:opengl");
 const OpenGL = @This();
 
 const glad = @import("glad");

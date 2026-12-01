@@ -13,7 +13,7 @@ const commands = @import("../../Command.zig");
 const Device = rhi.Device;
 const Queue = rhi.Queue;
 const Resource = rhi.Resource;
-const log = std.log.scoped(.test_rhi);
+const log = std.log.scoped(.@"vfrhi:test_rhi");
 const Test = @This();
 
 allocator: Allocator,

@@ -23,7 +23,7 @@ const std = @import("std");
 const rhi = @import("rhi");
 const types = rhi.types;
 const Allocator = std.mem.Allocator;
-const log = std.log.scoped(.opengl);
+const log = std.log.scoped(.@"vfrhi:opengl");
 
 /// Errors produced while parsing or decompiling SPIR-V.
 pub const TranslateError = error{

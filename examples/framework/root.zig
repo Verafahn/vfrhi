@@ -10,7 +10,7 @@ const builtin = @import("builtin");
 const rhi = @import("vfrhi");
 const glfw = @import("glfw.zig");
 
-const log = std.log.scoped(.example);
+const log = std.log.scoped(.@"vfrhi:example");
 
 /// The allocator type used throughout the examples.
 pub const Allocator = std.mem.Allocator;

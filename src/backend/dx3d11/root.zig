@@ -20,7 +20,7 @@ const Device = rhi.Device;
 const Queue = rhi.Queue;
 const Error = rhi.Error;
 const Allocator = std.mem.Allocator;
-const log = std.log.scoped(.dx3d11);
+const log = std.log.scoped(.@"vfrhi:dx3d11");
 const Dx3d11 = @This();
 
 comptime {

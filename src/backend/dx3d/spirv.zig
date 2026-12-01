@@ -19,7 +19,7 @@ const std = @import("std");
 const rhi = @import("rhi");
 const types = rhi.types;
 const Allocator = std.mem.Allocator;
-const log = std.log.scoped(.dx3d);
+const log = std.log.scoped(.@"vfrhi:dx3d");
 
 /// Errors produced while parsing or decompiling SPIR-V.
 pub const TranslateError = error{

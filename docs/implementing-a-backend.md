@@ -351,9 +351,10 @@ unsupported feature into a silently different behavior. If a native API
 cannot express a command or a format, return `error.Unsupported` and
 document the limitation.
 
-Logging follows the repository scopes: `.vulkan`, `.opengl`, `.dx3d`,
-`.dx3d11`, `.dx3d12`, or `.test_rhi`, with `.vfrhi` reserved for the
-interface layer. Use `debug` for routine create, destroy, and submit
+Logging follows the repository scopes: `.@"vfrhi:vulkan"`,
+`.@"vfrhi:opengl"`, `.@"vfrhi:dx3d"`, `.@"vfrhi:dx3d11"`,
+`.@"vfrhi:dx3d12"`, or `.@"vfrhi:test_rhi"`, with `.vfrhi` reserved
+for the interface layer. Use `debug` for routine create, destroy, and submit
 traffic, `info` for a backend initialization summary, `warn` for invalid
 calls and rejected handles, and `err` for leaks or unrecoverable state.
 Include the `ret_addr` in warnings that report caller mistakes.

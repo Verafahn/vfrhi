@@ -19,8 +19,3 @@ the authoritative place to look up exact parameter and error lists.
 If you are new to the project, read the overview first, then the usage
 guide. If you plan to add a backend, read the backends page and the
 backend implementation guide together.
-
-The repository rules in [`AGENT.md`](../AGENT.md) are mandatory for
-changes that touch the source tree. They cover naming, logging, build
-wiring, resource checklists, and the prohibitions that keep backends
-independent.

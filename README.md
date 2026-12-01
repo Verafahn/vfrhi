@@ -144,4 +144,4 @@ backend-specific synchronization behavior.
 
 Bug reports, fixes, tests, examples, and new backend implementations are
 welcome. Read [Contributing](docs/contributing.md) before opening a
-pull request, and [`AGENT.md`](AGENT.md) before changing code.
+pull request.

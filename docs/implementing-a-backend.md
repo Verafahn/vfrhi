@@ -8,9 +8,8 @@ virtual tables.
 
 This guide defines the contract behind those tables. It is written for
 someone adding a backend or changing the behavior of an existing one.
-The backend checklists in [`AGENT.md`](../AGENT.md) remain the canonical
-rules for this repository; this page explains the reasoning behind them
-and the parts that are easy to get wrong.
+It explains the reasoning behind the backend checklists and the parts
+that are easy to get wrong.
 
 ## Where a backend fits
 

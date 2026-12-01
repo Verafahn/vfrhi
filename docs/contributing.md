@@ -93,12 +93,11 @@ backend and every GPU backend. A new command extends the `Command`
 union, gets a `CommandBuffer` method and a `WithAddr` variant, and is
 validated by the test backend and recorded by every GPU backend.
 
-The full checklist is in [`AGENT.md`](../AGENT.md) and repeated with
-more context in the [backend implementation
-guide](implementing-a-backend.md). Two rules are easy to underestimate.
-First, a new resource must be implementable on Windows with both
-Direct3D backends as well as on Vulkan and OpenGL, not only on the
-backend you happen to be testing. Second, a new API addition needs a
+The full checklist appears with more context in the [backend
+implementation guide](implementing-a-backend.md). Two rules are easy to
+underestimate. First, a new resource must be implementable on Windows
+with both Direct3D backends as well as on Vulkan and OpenGL, not only on
+the backend you happen to be testing. Second, a new API addition needs a
 failure-path test as well as a success-path test, and dependency-order
 violations should be asserted explicitly when the resource introduces a
 new edge.
@@ -147,7 +146,7 @@ generated shader on a driver.
 
 ## Code style and documentation
 
-Follow the naming and layering rules in [`AGENT.md`](../AGENT.md):
+Follow these naming and layering rules:
 `snake_case` for variables, fields, and constants, `PascalCase` for
 types, `camelCase` for functions, and `snake_case` for virtual table
 fields. Keep the raw wrapper, convenience wrapper, `WithAddr` wrapper,
